@@ -75,3 +75,7 @@ resource "aws_db_instance" "orders" {
   skip_final_snapshot = true
   backup_retention_period = 0
 }
+# Backup bucket for database exports
+resource "aws_s3_bucket" "backups" {
+  bucket = "brewline-demo-backups"
+}
