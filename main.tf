@@ -75,3 +75,10 @@ resource "aws_db_instance" "orders" {
   skip_final_snapshot = true
   backup_retention_period = 0
 }
+# Cache for menu data
+resource "aws_elasticache_cluster" "menu" {
+  cluster_id      = "menu-cache"
+  engine          = "redis"
+  node_type       = "cache.t3.micro"
+  num_cache_nodes = 1
+}
